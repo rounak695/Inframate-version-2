@@ -1,36 +1,7 @@
-export type IntegrationStatus = 'connected' | 'disconnected' | 'error' | 'deprecated';
-export type IntegrationCategory = 
-    | 'All' 
-    | 'Authentication' 
-    | 'Communication' 
-    | 'Payments' 
-    | 'DeOps & Infra' 
-    | 'Analytics' 
-    | 'Internal Tools';
+import { Integration } from '@/types';
 
-export interface Integration {
-    id: string;
-    name: string;
-    description: string;
-    category: IntegrationCategory;
-    status: IntegrationStatus;
-    icon: string; // mapping to icon name or url
-    lastSync?: string;
-    environment?: 'Production' | 'Staging' | 'Sandbox';
-    isConfigured: boolean;
-}
-
-export const CATEGORIES: IntegrationCategory[] = [
-    'All',
-    'Authentication',
-    'Communication',
-    'Payments',
-    'Analytics',
-    'DeOps & Infra',
-    'Internal Tools'
-];
-
-export const MOCK_INTEGRATIONS: Integration[] = [
+// Migrated data
+const MOCK_INTEGRATIONS: Integration[] = [
     {
         id: 'auth0',
         name: 'Auth0',
@@ -179,3 +150,11 @@ export const MOCK_INTEGRATIONS: Integration[] = [
         isConfigured: true
     }
 ];
+
+export const IntegrationService = {
+    getAll: async () => {
+        // In real app: return ApiClient.get<Integration[]>('/integrations');
+        return { data: MOCK_INTEGRATIONS, status: 200 };
+    },
+    mockData: MOCK_INTEGRATIONS
+};

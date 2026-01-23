@@ -3,16 +3,12 @@
 import React from 'react';
 import { LineChart, Line, XAxis, YAxis, CartesianGrid, Tooltip, ResponsiveContainer, ReferenceLine } from 'recharts';
 
-const data = [
-    { name: 'Jan', avg: 14, target: 14 },
-    { name: 'Feb', avg: 13, target: 14 },
-    { name: 'Mar', avg: 12.5, target: 14 },
-    { name: 'Apr', avg: 13, target: 14 },
-    { name: 'May', avg: 12, target: 14 },
-    { name: 'Jun', avg: 12.2, target: 14 },
-];
 
-export default function ResolutionTrend() {
+interface ResolutionTrendProps {
+    data: { name: string; avg: number; target: number }[];
+}
+
+export default function ResolutionTrend({ data }: ResolutionTrendProps) {
     return (
         <div className="bg-card border border-border rounded-xl p-6 shadow-warm h-[320px] flex flex-col">
             <h3 className="font-bold text-foreground">Resolution Time Trends</h3>

@@ -6,9 +6,54 @@ import { cn } from '@/lib/utils';
 import ImageUploadSection from './ImageUploadSection';
 import TipsSection from './TipsSection';
 
+import { useRouter } from 'next/navigation';
+import { useSubmit } from '@/hooks/useSubmit';
+import { IssueService } from '@/lib/api/services/issues';
+// import { toast } from 'sonner';
+
 export default function IssueFormSection() {
+    const router = useRouter();
     const [selectedCategory, setSelectedCategory] = useState<string | null>(null);
     const [selectedPriority, setSelectedPriority] = useState<string>('Low');
+    const [selectedCampus, setSelectedCampus] = useState('');
+
+    const [formData, setFormData] = useState({
+        title: '',
+        location: '',
+        description: ''
+    });
+
+    const { submit, loading, error, success } = useSubmit(IssueService.create, {
+        onSuccess: () => {
+            // In a real app we might show a toast here
+            setTimeout(() => {
+                router.push('/student-issue-tracking-dashboard');
+            }, 1500);
+        }
+    });
+
+    const handleSubmit = async () => {
+        if (!selectedCampus || selectedCampus === 'Select your campus location') {
+            alert('Please select a campus location');
+            return;
+        }
+        if (!selectedCategory) {
+            alert('Please select an issue category');
+            return;
+        }
+        if (!formData.title || !formData.location || !formData.description) {
+            alert('Please fill in all required fields');
+            return;
+        }
+
+        await submit({
+            category: selectedCategory,
+            priority: selectedPriority as any,
+            title: formData.title,
+            location: formData.location,
+            description: formData.description
+        });
+    };
 
     const categories = [
         { id: 'electrical', label: 'Electrical Issues', icon: Zap },
@@ -36,7 +81,11 @@ export default function IssueFormSection() {
                     <MapPin size={16} /> Campus Location <span className="text-red-500">*</span>
                 </label>
                 <div className="relative">
-                    <select className="w-full appearance-none rounded-lg border border-border bg-background p-3 text-sm text-foreground focus:border-teal-500 focus:ring-1 focus:ring-teal-500 outline-none transition-all cursor-pointer">
+                    <select
+                        value={selectedCampus}
+                        onChange={e => setSelectedCampus(e.target.value)}
+                        className="w-full appearance-none rounded-lg border border-border bg-background p-3 text-sm text-foreground focus:border-teal-500 focus:ring-1 focus:ring-teal-500 outline-none transition-all cursor-pointer"
+                    >
                         <option>Select your campus location</option>
                         <option>Main Academic Block</option>
                         <option>Student Hostel A</option>
@@ -99,14 +148,29 @@ export default function IssueFormSection() {
                 </div>
             </div>
 
+
             {/* Text Inputs */}
             <div className="rounded-xl border border-border bg-card p-6 shadow-sm space-y-6">
+                {error && (
+                    <div className="p-3 bg-red-100 text-red-700 rounded-lg text-sm border border-red-200">
+                        {error}
+                    </div>
+                )}
+
+                {success && (
+                    <div className="p-3 bg-green-100 text-green-700 rounded-lg text-sm border border-green-200">
+                        Issue submitted successfully! Redirecting...
+                    </div>
+                )}
+
                 <div>
                     <label className="mb-2 block text-sm font-bold text-foreground flex items-center gap-2">
                         <span className="h-4 w-4 flex items-center justify-center rounded-sm bg-muted text-[10px]">T</span> Issue Title <span className="text-red-500">*</span>
                     </label>
                     <input
                         type="text"
+                        value={formData.title}
+                        onChange={e => setFormData({ ...formData, title: e.target.value })}
                         placeholder="Brief summary of the issue (e.g., Broken ceiling fan in Room 301)"
                         className="w-full rounded-lg border border-border bg-background p-3 text-sm text-foreground focus:border-teal-500 focus:ring-1 focus:ring-teal-500 outline-none transition-all placeholder:text-muted-foreground"
                     />
@@ -118,6 +182,8 @@ export default function IssueFormSection() {
                     </label>
                     <input
                         type="text"
+                        value={formData.location}
+                        onChange={e => setFormData({ ...formData, location: e.target.value })}
                         placeholder="Room number, floor, building section (e.g., Room 301, 3rd Floor, Block A)"
                         className="w-full rounded-lg border border-border bg-background p-3 text-sm text-foreground focus:border-teal-500 focus:ring-1 focus:ring-teal-500 outline-none transition-all placeholder:text-muted-foreground"
                     />
@@ -128,21 +194,36 @@ export default function IssueFormSection() {
                         <label className="block text-sm font-bold text-foreground flex items-center gap-2">
                             <AlignLeft size={14} /> Detailed Description <span className="text-red-500">*</span>
                         </label>
-                        <span className="text-[10px] font-bold text-red-500">0/500</span>
+                        <span className={cn("text-[10px] font-bold", formData.description.length > 500 ? "text-red-500" : "text-muted-foreground")}>
+                            {formData.description.length}/500
+                        </span>
                     </div>
                     <textarea
                         rows={6}
+                        value={formData.description}
+                        onChange={e => setFormData({ ...formData, description: e.target.value })}
                         placeholder="Provide detailed information about the issue, when it started, and any relevant context..."
                         className="w-full rounded-lg border border-border bg-background p-3 text-sm text-foreground focus:border-teal-500 focus:ring-1 focus:ring-teal-500 outline-none transition-all placeholder:text-muted-foreground resize-none"
                     />
                 </div>
 
                 <div className="flex items-center gap-4 pt-4 border-t border-border">
-                    <button className="flex-1 rounded-lg border border-border bg-background py-3 text-sm font-bold text-foreground hover:bg-muted transition-colors">
+                    <button
+                        disabled={loading || success}
+                        className="flex-1 rounded-lg border border-border bg-background py-3 text-sm font-bold text-foreground hover:bg-muted transition-colors disabled:opacity-50"
+                    >
                         Save as Draft
                     </button>
-                    <button className="flex-1 rounded-lg bg-teal-700 py-3 text-sm font-bold text-white hover:bg-teal-800 transition-colors shadow-md flex items-center justify-center gap-2">
-                        <Sparkles size={16} /> Submit Issue
+                    <button
+                        onClick={handleSubmit}
+                        disabled={loading || success}
+                        className="flex-1 rounded-lg bg-teal-700 py-3 text-sm font-bold text-white hover:bg-teal-800 transition-colors shadow-md flex items-center justify-center gap-2 disabled:opacity-50 disabled:cursor-not-allowed"
+                    >
+                        {loading ? 'Submitting...' : (
+                            <>
+                                <Sparkles size={16} /> Submit Issue
+                            </>
+                        )}
                     </button>
                 </div>
             </div>

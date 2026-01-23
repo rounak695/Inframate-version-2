@@ -8,16 +8,13 @@ import { cn } from '@/lib/utils';
 
 export default function GlobalShell({ children }: { children: React.ReactNode }) {
     const [isCollapsed, setIsCollapsed] = useState(false);
-    // In a real app, this would come from Auth Context. Mocking based on path for demo.
-    const [userRole, setUserRole] = useState<'admin' | 'staff' | 'student' | 'super-admin'>('admin');
     const pathname = usePathname();
 
-    useEffect(() => {
-        if (pathname.includes('student')) setUserRole('student');
-        else if (pathname.includes('staff')) setUserRole('staff');
-        else if (pathname.includes('super-admin')) setUserRole('super-admin');
-        else setUserRole('admin');
-    }, [pathname]);
+    // In a real app, this would come from Auth Context. Mocking based on path for demo.
+    let userRole: 'admin' | 'staff' | 'student' | 'super-admin' = 'admin';
+    if (pathname.includes('student')) userRole = 'student';
+    else if (pathname.includes('staff')) userRole = 'staff';
+    else if (pathname.includes('super-admin')) userRole = 'super-admin';
 
     const isAuthPage = pathname.includes('/login');
 

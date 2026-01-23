@@ -1,7 +1,7 @@
 'use client';
 
 import React from 'react';
-import { Integration } from '../data/mock-data';
+import { Integration } from '@/types';
 import {
     Shield, Chrome, Cloud, Lock, CreditCard, Wallet,
     MessageSquare, Mail, Hash, Server, Github, BarChart2,
@@ -10,7 +10,7 @@ import {
 import { cn } from '@/lib/utils';
 
 // Helper to map string icon names to Lucide components
-const IconMap: Record<string, any> = {
+const IconMap: Record<string, React.ElementType> = {
     Shield, Chrome, Cloud, Lock, CreditCard, Wallet,
     MessageSquare, Mail, Hash, Server, Github, BarChart2,
     Webhook, Fingerprint

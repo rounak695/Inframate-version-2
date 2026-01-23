@@ -8,13 +8,10 @@ const timeSlots = ['Morning', 'Afternoon', 'Evening', 'Night'];
 const departments = ['Electrical', 'Plumbing', 'Carpentry', 'HVAC', 'IT Infrastructure'];
 
 // 0 = low/none (green text), 1-2 = medium (orange), 3+ = high (red)
-const data = [
-    [2, 5, 2, 1], // Electrical
-    [1, 3, 4, 2], // Plumbing
-    [0, 2, 1, 0], // Carpentry
-    [3, 6, 4, 2], // HVAC
-    [1, 2, 2, 1], // IT
-];
+
+interface SLABreachHeatmapProps {
+    data: number[][];
+}
 
 const getCellColor = (value: number) => {
     if (value === 0) return 'text-green-500 hover:bg-green-50 dark:hover:bg-green-900/10';
@@ -22,7 +19,11 @@ const getCellColor = (value: number) => {
     return 'text-red-500 font-bold hover:bg-red-50 dark:hover:bg-red-900/10';
 };
 
-export default function SLABreachHeatmap() {
+export default function SLABreachHeatmap({ data }: SLABreachHeatmapProps) {
+    if (!data) {
+        console.warn('SLABreachHeatmap: data is missing');
+        return <div className="p-6 text-red-500">No Data Available</div>;
+    }
     return (
         <div className="bg-card border border-border rounded-xl p-6 shadow-warm h-full flex flex-col">
             <h3 className="font-bold text-foreground">SLA Breach Heatmap</h3>

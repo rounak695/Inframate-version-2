@@ -4,49 +4,27 @@ import React from 'react';
 import { Building2, TrendingUp, TrendingDown, Minus, Star, ChevronDown } from 'lucide-react';
 import { cn } from '@/lib/utils';
 
-export default function CampusComparisonTable() {
-    const campuses = [
-        {
-            id: 1, name: 'VIT Vellore', location: 'Vellore, Tamil Nadu',
-            issues: '1,432', active: '103 active', trend: 'down',
-            resolution: 92.8, time: 23.6, rating: 4.4, cost: '980', sla: '91.5%', slaStatus: 'warning'
-        },
-        {
-            id: 2, name: 'IIT Bangalore', location: 'Bangalore, Karnataka',
-            issues: '1,356', active: '38 active', trend: 'up',
-            resolution: 97.2, time: 16.8, rating: 4.8, cost: '780', sla: '98.5%', slaStatus: 'good'
-        },
-        {
-            id: 3, name: 'IIT Delhi', location: 'New Delhi, India',
-            issues: '1,247', active: '43 active', trend: 'up',
-            resolution: 96.5, time: 18.2, rating: 4.7, cost: '850', sla: '97.8%', slaStatus: 'good'
-        },
-        {
-            id: 4, name: 'IIT Mumbai', location: 'Mumbai, Maharashtra',
-            issues: '1,189', active: '62 active', trend: 'flat',
-            resolution: 94.8, time: 20.5, rating: 4.6, cost: '920', sla: '95.2%', slaStatus: 'good'
-        },
-        {
-            id: 5, name: 'BITS Pilani', location: 'Pilani, Rajasthan',
-            issues: '1,145', active: '46 active', trend: 'up',
-            resolution: 96.0, time: 17.5, rating: 4.7, cost: '800', sla: '97.1%', slaStatus: 'good'
-        },
-        {
-            id: 6, name: 'IIT Madras', location: 'Chennai, Tamil Nadu',
-            issues: '1,098', active: '71 active', trend: 'down',
-            resolution: 93.5, time: 22.1, rating: 4.5, cost: '950', sla: '92.8%', slaStatus: 'warning'
-        },
-        {
-            id: 7, name: 'NIT Warangal', location: 'Warangal, Telangana',
-            issues: '923', active: '53 active', trend: 'flat',
-            resolution: 94.3, time: 21.0, rating: 4.5, cost: '890', sla: '94.7%', slaStatus: 'warning'
-        },
-        {
-            id: 8, name: 'NIT Trichy', location: 'Tiruchirappalli, Tamil Nadu',
-            issues: '876', active: '43 active', trend: 'up',
-            resolution: 95.1, time: 19.3, rating: 4.6, cost: '820', sla: '96.2%', slaStatus: 'good'
-        },
-    ];
+interface CampusData {
+    id: number;
+    name: string;
+    location: string;
+    issues: string;
+    active: string;
+    trend: string;
+    resolution: number;
+    time: number;
+    rating: number;
+    cost: string;
+    sla: string;
+    slaStatus: string;
+}
+
+interface CampusComparisonTableProps {
+    data: CampusData[];
+}
+
+export default function CampusComparisonTable({ data }: CampusComparisonTableProps) {
+    if (!data) return null;
 
     const TrendIcon = ({ type }: { type: string }) => {
         if (type === 'up') return <TrendingUp size={14} className="text-green-500" />;
@@ -69,7 +47,7 @@ export default function CampusComparisonTable() {
 
             {/* Table Body */}
             <div className="divide-y divide-border">
-                {campuses.map((campus) => (
+                {data.map((campus) => (
                     <div key={campus.id} className="grid grid-cols-12 gap-4 p-4 hover:bg-muted/20 transition-colors items-center">
 
                         {/* Campus Info */}

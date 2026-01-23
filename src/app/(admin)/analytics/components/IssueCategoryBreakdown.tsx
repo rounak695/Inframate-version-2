@@ -4,15 +4,12 @@ import React from 'react';
 import { PieChart, Pie, Cell, ResponsiveContainer, Tooltip } from 'recharts';
 import { cn } from '@/lib/utils';
 
-const data = [
-    { name: 'Electrical', value: 27, color: '#14b8a6' }, // Teal
-    { name: 'Plumbing', value: 23, color: '#3b82f6' },   // Blue
-    { name: 'Carpentry', value: 16, color: '#22c55e' },  // Green
-    { name: 'HVAC', value: 12, color: '#f97316' },       // Orange
-    { name: 'IT Infra', value: 22, color: '#ef4444' },    // Red
-];
 
-export default function IssueCategoryBreakdown() {
+interface IssueCategoryBreakdownProps {
+    data: { name: string; value: number; color: string }[];
+}
+
+export default function IssueCategoryBreakdown({ data }: IssueCategoryBreakdownProps) {
     return (
         <div className="bg-card border border-border rounded-xl p-6 shadow-warm h-[320px] flex flex-col">
             <h3 className="font-bold text-foreground">Issue Category Breakdown</h3>

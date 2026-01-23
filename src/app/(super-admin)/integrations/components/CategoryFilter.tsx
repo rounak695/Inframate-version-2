@@ -1,18 +1,18 @@
 'use client';
 
 import React from 'react';
-import { IntegrationCategory, CATEGORIES } from '../data/mock-data';
+import { INTEGRATION_CATEGORIES } from '@/types';
 import { cn } from '@/lib/utils';
 
 interface CategoryFilterProps {
-    selectedCategory: IntegrationCategory;
-    onSelectCategory: (category: IntegrationCategory) => void;
+    selectedCategory: string;
+    onSelectCategory: (category: string) => void;
 }
 
 export default function CategoryFilter({ selectedCategory, onSelectCategory }: CategoryFilterProps) {
     return (
         <div className="flex items-center gap-2 overflow-x-auto pb-2 no-scrollbar">
-            {CATEGORIES.map((category) => (
+            {INTEGRATION_CATEGORIES.map((category) => (
                 <button
                     key={category}
                     onClick={() => onSelectCategory(category)}

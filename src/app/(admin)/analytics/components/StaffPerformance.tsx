@@ -3,14 +3,11 @@
 import React from 'react';
 import { BarChart, Bar, XAxis, YAxis, CartesianGrid, Tooltip, Legend, ResponsiveContainer } from 'recharts';
 
-const data = [
-    { name: 'Rajesh Kumar', resolved: 85, pending: 12 },
-    { name: 'Priya Sharma', resolved: 95, pending: 8 },
-    { name: 'Amit Patel', resolved: 78, pending: 15 },
-    { name: 'Sneha Reddy', resolved: 88, pending: 9 },
-];
+interface StaffPerformanceProps {
+    data: { name: string; resolved: number; pending: number }[];
+}
 
-export default function StaffPerformance() {
+export default function StaffPerformance({ data }: StaffPerformanceProps) {
     return (
         <div className="bg-card border border-border rounded-xl p-6 shadow-warm">
             <h3 className="font-bold text-foreground">Staff Performance Comparison</h3>

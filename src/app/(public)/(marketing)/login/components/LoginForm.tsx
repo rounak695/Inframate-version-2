@@ -4,16 +4,16 @@ import React, { useState } from 'react';
 import { Mail, Lock, ArrowRight } from 'lucide-react';
 import { useRouter } from 'next/navigation';
 
-export default function LoginForm() {
-    const [role, setRole] = useState('student');
-    const router = useRouter();
+import { useAuth } from '@/context/AuthContext';
+import { UserRole } from '@/types';
 
-    const handleLogin = (e: React.FormEvent) => {
+export default function LoginForm() {
+    const [role, setRole] = useState<UserRole>('student');
+    const { login, isLoading } = useAuth();
+
+    const handleLogin = async (e: React.FormEvent) => {
         e.preventDefault();
-        if (role === 'student') router.push('/student-issue-creation-portal');
-        else if (role === 'staff') router.push('/staff-mobile-task-management-interface');
-        else if (role === 'admin') router.push('/admin-analytics-performance-dashboard');
-        else if (role === 'super-admin') router.push('/super-admin-multi-campus-command-center');
+        await login(role);
     };
 
     return (
@@ -25,10 +25,10 @@ export default function LoginForm() {
                 </div>
 
                 <div className="flex rounded-lg bg-black/20 p-1 mb-6">
-                    {['Student', 'Staff', 'Admin'].map((r) => (
+                    {['Student', 'Staff', 'Admin', 'Super-Admin'].map((r) => (
                         <button
                             key={r}
-                            onClick={() => setRole(r.toLowerCase())}
+                            onClick={() => setRole(r.toLowerCase() as UserRole)}
                             className={`flex-1 rounded-md py-1.5 text-xs font-medium transition-all ${role === r.toLowerCase() ? 'bg-teal-600 text-white shadow-md' : 'text-gray-400 hover:text-white'
                                 }`}
                         >
@@ -62,9 +62,19 @@ export default function LoginForm() {
                         <a href="#" className="text-teal-400 hover:text-teal-300">Forgot password?</a>
                     </div>
 
-                    <button type="submit" className="w-full flex items-center justify-center gap-2 rounded-lg bg-teal-600 py-2.5 text-sm font-semibold text-white hover:bg-teal-700 transition-all shadow-lg hover:shadow-teal-500/25">
-                        Sign In
-                        <ArrowRight size={16} />
+                    <button
+                        type="submit"
+                        disabled={isLoading}
+                        className="w-full flex items-center justify-center gap-2 rounded-lg bg-teal-600 py-2.5 text-sm font-semibold text-white hover:bg-teal-700 transition-all shadow-lg hover:shadow-teal-500/25 disabled:opacity-50 disabled:cursor-not-allowed"
+                    >
+                        {isLoading ? (
+                            <div className="h-5 w-5 border-2 border-white/30 border-b-white rounded-full animate-spin"></div>
+                        ) : (
+                            <>
+                                Sign In
+                                <ArrowRight size={16} />
+                            </>
+                        )}
                     </button>
                 </form>
 

@@ -6,49 +6,15 @@ import { AlertCircle, CircleCheck, Clock, ChevronRight, User, MoreHorizontal, Ma
 import { cn } from '@/lib/utils';
 import Image from 'next/image';
 
-const myIssues = [
-    {
-        id: 'ISS-2024-101',
-        title: 'Broken Projector in Room 301',
-        location: 'Academic Block A, 3rd Floor',
-        status: 'In Progress',
-        date: '2 days ago',
-        priority: 'High',
-        assignedTo: 'Rajesh Kumar (IT)',
-        sla: '4h remaining',
-        step: 2 // 0: Submitted, 1: Assigned, 2: In Progress, 3: Resolved
-    },
-    {
-        id: 'ISS-2024-102',
-        title: 'Water Leak in Restroom',
-        location: 'Hostel Block B, Ground Floor',
-        status: 'Assigned',
-        date: '1 day ago',
-        priority: 'Medium',
-        assignedTo: 'Pending Assignment',
-        sla: '24h remaining',
-        step: 1
-    },
-    {
-        id: 'ISS-2024-098',
-        title: 'Wifi Connectivity Issue',
-        location: 'Library, Reading Hall 2',
-        status: 'Resolved',
-        date: '5 days ago',
-        priority: 'Low',
-        assignedTo: 'Network Team',
-        sla: 'Completed in 2h',
-        step: 3
-    },
-];
+import { Issue } from '@/types';
 
 const steps = ['Submitted', 'Assigned', 'In Progress', 'Resolved'];
 
-export default function IssueList({ filter }: { filter: string }) {
-    // Mock filter logic
+export default function IssueList({ filter, issues }: { filter: string, issues: any[] }) {
+    // Filter logic using passed props
     const filteredIssues = filter === 'All'
-        ? myIssues
-        : myIssues.filter(i =>
+        ? issues
+        : issues.filter(i =>
             filter === 'Active' ? i.status !== 'Resolved' :
                 filter === 'Resolved' ? i.status === 'Resolved' :
                     i.priority === filter
@@ -73,7 +39,7 @@ export default function IssueList({ filter }: { filter: string }) {
                                     {issue.priority}
                                 </span>
                             </div>
-                            <span className="text-[10px] text-muted-foreground font-medium">{issue.date}</span>
+                            <span className="text-[10px] text-muted-foreground font-medium">{issue.createdAt || issue.date}</span>
                         </div>
 
                         {/* Title & Location */}

@@ -4,13 +4,12 @@ import React from 'react';
 import { IndianRupee, TrendingUp } from 'lucide-react';
 import { cn } from '@/lib/utils';
 
-export default function RevenueMetrics() {
-    const metrics = [
-        { label: 'Monthly Revenue', value: '42.5L', trend: '+18.2% vs last month' },
-        { label: 'Avg Revenue/Campus', value: '33,465', trend: '+12.5% vs last month' },
-        { label: 'Annual Recurring', value: '5.1Cr', trend: '+24.8% vs last month' },
-        { label: 'Cost Savings', value: '18.7L', trend: '+31.2% vs last month' },
-    ];
+interface RevenueMetricsProps {
+    data: { label: string; value: string; trend: string }[];
+}
+
+export default function RevenueMetrics({ data }: RevenueMetricsProps) {
+    if (!data) return null;
 
     return (
         <div>
@@ -25,7 +24,7 @@ export default function RevenueMetrics() {
             </div>
 
             <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6">
-                {metrics.map((metric, idx) => (
+                {data.map((metric, idx) => (
                     <div key={idx} className="rounded-xl border border-border bg-card p-6 shadow-sm">
                         <p className="text-xs font-semibold text-muted-foreground mb-3">{metric.label}</p>
                         <div className="flex items-baseline gap-0.5">

@@ -7,7 +7,43 @@ import RevenueMetrics from './RevenueMetrics';
 import CampusComparisonTable from './CampusComparisonTable';
 import RoleBasedHeader from '@/components/common/RoleBasedHeader';
 
+import { useFetch } from '@/hooks/useFetch';
+import { AnalyticsService } from '@/lib/api/services/analytics';
+
+interface CommandCenterData {
+    kpis: {
+        label: string;
+        value: string;
+        trend: string;
+        trendPositive: boolean;
+        iconName: string;
+        iconColor: string;
+        bgColor: string;
+        checkColor: string;
+    }[];
+    revenueMetrics: { label: string; value: string; trend: string }[];
+    campusComparison: {
+        id: number;
+        name: string;
+        location: string;
+        issues: string;
+        active: string;
+        trend: string;
+        resolution: number;
+        time: number;
+        rating: number;
+        cost: string;
+        sla: string;
+        slaStatus: string;
+    }[];
+}
+
 export default function SuperAdminCommandCenter() {
+    const { data, loading } = useFetch<CommandCenterData>('/analytics/command-center', {
+        mockData: AnalyticsService.mockCommandCenterData,
+        mockDelay: 1000
+    });
+
     return (
         <div className="min-h-screen bg-background pb-20">
             {/* RoleBasedHeader removed - handled by GlobalShell */}
@@ -31,40 +67,50 @@ export default function SuperAdminCommandCenter() {
                     </div>
                 </div>
 
-                {/* KPI Cards */}
-                <KPICards />
-
-                {/* Revenue Metrics */}
-                <RevenueMetrics />
-
-                {/* Tab Navigation & Filters */}
-                <div className="space-y-4">
-                    <div className="bg-muted/30 p-1.5 rounded-lg border border-border inline-flex">
-                        {['Overview', 'Geographic View', 'Integrations', 'Bulk Operations'].map((tab, i) => (
-                            <button
-                                key={tab}
-                                className={`px-4 py-2 rounded-md text-sm font-bold transition-all ${i === 0 ? 'bg-teal-600 text-white shadow-sm' : 'text-muted-foreground hover:text-foreground hover:bg-background/50'}`}
-                            >
-                                {tab}
-                            </button>
-                        ))}
+                {loading ? (
+                    <div className="flex justify-center py-32">
+                        <div className="animate-spin rounded-full h-12 w-12 border-b-2 border-primary"></div>
                     </div>
+                ) : (
+                    data && (
+                        <>
+                            {/* KPI Cards */}
+                            <KPICards data={data.kpis} />
 
-                    {/* Advanced Filters */}
-                    <div className="rounded-xl border border-border bg-card p-4">
-                        <div className="flex items-center justify-between cursor-pointer hover:opacity-80">
-                            <div className="flex items-center gap-2 text-teal-600">
-                                <Filter size={18} />
-                                <span className="font-bold text-sm">Advanced Filters</span>
+                            {/* Revenue Metrics */}
+                            <RevenueMetrics data={data.revenueMetrics} />
+
+                            {/* Tab Navigation & Filters */}
+                            <div className="space-y-4">
+                                <div className="bg-muted/30 p-1.5 rounded-lg border border-border inline-flex">
+                                    {['Overview', 'Geographic View', 'Integrations', 'Bulk Operations'].map((tab, i) => (
+                                        <button
+                                            key={tab}
+                                            className={`px-4 py-2 rounded-md text-sm font-bold transition-all ${i === 0 ? 'bg-teal-600 text-white shadow-sm' : 'text-muted-foreground hover:text-foreground hover:bg-background/50'}`}
+                                        >
+                                            {tab}
+                                        </button>
+                                    ))}
+                                </div>
+
+                                {/* Advanced Filters */}
+                                <div className="rounded-xl border border-border bg-card p-4">
+                                    <div className="flex items-center justify-between cursor-pointer hover:opacity-80">
+                                        <div className="flex items-center gap-2 text-teal-600">
+                                            <Filter size={18} />
+                                            <span className="font-bold text-sm">Advanced Filters</span>
+                                        </div>
+                                        <ChevronDown size={18} className="text-muted-foreground" />
+                                    </div>
+                                    <p className="text-xs text-muted-foreground mt-1 ml-6">No filters applied</p>
+                                </div>
                             </div>
-                            <ChevronDown size={18} className="text-muted-foreground" />
-                        </div>
-                        <p className="text-xs text-muted-foreground mt-1 ml-6">No filters applied</p>
-                    </div>
-                </div>
 
-                {/* Main Table */}
-                <CampusComparisonTable />
+                            {/* Main Table */}
+                            <CampusComparisonTable data={data.campusComparison} />
+                        </>
+                    )
+                )}
 
             </div>
 

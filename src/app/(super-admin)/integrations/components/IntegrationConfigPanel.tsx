@@ -2,7 +2,7 @@
 
 import React, { useState } from 'react';
 import { Integration } from '../data/mock-data';
-import { X, Save, RefreshCw, Trash2, ExternalLink, CheckCircle } from 'lucide-react';
+import { X, Save, RefreshCw, Trash2, ExternalLink, CheckCircle, Lock } from 'lucide-react';
 
 interface IntegrationConfigPanelProps {
     integration: Integration | null;
@@ -41,8 +41,8 @@ export default function IntegrationConfigPanel({ integration, isOpen, onClose }:
                         key={tab}
                         onClick={() => setActiveTab(tab as any)}
                         className={`py-4 text-sm font-medium capitalize border-b-2 transition-colors ${activeTab === tab
-                                ? 'border-[#0E1B0E] text-[#0E1B0E]'
-                                : 'border-transparent text-gray-500 hover:text-gray-700'
+                            ? 'border-[#0E1B0E] text-[#0E1B0E]'
+                            : 'border-transparent text-gray-500 hover:text-gray-700'
                             }`}
                     >
                         {tab}

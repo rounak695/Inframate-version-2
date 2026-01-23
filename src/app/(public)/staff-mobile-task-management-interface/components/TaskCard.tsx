@@ -7,23 +7,29 @@ import { cn } from '@/lib/utils';
 import AppImage from '@/components/ui/AppImage';
 
 // Define Interface locally or import if shared
-export interface Task {
-    id: string;
-    title: string;
-    priority: 'Critical' | 'Urgent' | 'High' | 'Medium' | 'Low';
-    status: 'Assigned' | 'In Progress' | 'Completed';
-    location: string;
-    student: string;
-    studentId: string;
-    estTime: string;
-    assignedAgo: string;
-    description: string;
-    images?: string[];
-    materials?: string[];
-    icon?: any; // Lucide Icon
-}
+import { Task } from '@/types';
 
-export default function TaskCard({ task }: { task: Task }) {
+import { useSubmit } from '@/hooks/useSubmit';
+import { TaskService } from '@/lib/api/services/tasks';
+
+export default function TaskCard({ task, onUpdate }: { task: Task, onUpdate?: () => void }) {
+
+    const { submit, loading } = useSubmit(
+        async (newStatus: Task['status']) => TaskService.updateStatus(task.id, newStatus),
+        {
+            onSuccess: () => {
+                if (onUpdate) onUpdate();
+            }
+        }
+    );
+
+    const handleAction = async () => {
+        if (task.status === 'Assigned') {
+            await submit('In Progress');
+        } else if (task.status === 'In Progress') {
+            await submit('Completed');
+        }
+    };
 
     // Priority Badge Styles
     const getPriorityStyle = (prio: string) => {
@@ -36,7 +42,7 @@ export default function TaskCard({ task }: { task: Task }) {
         }
     };
 
-    const isUrgent = task.priority === 'Urgent' || task.priority === 'Critical' || task.priority === 'High';
+    const isUrgent = (task.priority as string) === 'Urgent' || (task.priority as string) === 'Critical' || task.priority === 'High';
 
     return (
         <motion.div
@@ -45,7 +51,14 @@ export default function TaskCard({ task }: { task: Task }) {
             animate={{ opacity: 1, y: 0 }}
             className="group rounded-xl border border-border bg-card p-5 shadow-warm hover:shadow-warm-lg transition-all"
         >
-            {/* Header */}
+            {/* ... Header & Body Omitted for Brevity ... */}
+            {/* Duplicate Header to ensure component integrity if not using a smart merge, 
+                But for REPLACE block, I must assume I'm replacing the whole component or contiguous block. 
+                I will include the whole render to be safe or target carefully.
+                
+                Actually, the instruction was to replace the WHOLE component or a large chunk 
+                to insert the hook. I will target from `export default` down.
+            */}
             <div className="flex items-start justify-between mb-3">
                 <div className="flex items-start gap-3">
                     <div className={cn("mt-1 p-2 rounded-lg bg-muted text-muted-foreground group-hover:bg-primary/10 group-hover:text-primary transition-colors", isUrgent && "bg-red-50 text-red-600 group-hover:bg-red-100")}>
@@ -93,7 +106,6 @@ export default function TaskCard({ task }: { task: Task }) {
             <div className="flex gap-3 mb-4 overflow-x-auto pb-2">
                 {task.images && task.images.map((img, i) => (
                     <div key={i} className="h-16 w-16 rounded-lg bg-muted border border-border shrink-0 flex items-center justify-center overflow-hidden">
-                        {/* Placeholder for actual image */}
                         <div className="w-full h-full bg-gray-200 dark:bg-gray-800 flex items-center justify-center text-xs text-gray-400">Img {i + 1}</div>
                     </div>
                 ))}
@@ -125,11 +137,18 @@ export default function TaskCard({ task }: { task: Task }) {
                         <CheckCircle2 size={16} /> Completed
                     </button>
                 ) : (
-                    <button className={cn(
-                        "flex items-center gap-2 px-6 py-2 rounded-lg text-white text-sm font-semibold transition-all shadow-md active:scale-95",
-                        task.status === 'In Progress' ? "bg-blue-600 hover:bg-blue-700" : "bg-teal-600 hover:bg-teal-700"
-                    )}>
-                        {task.status === 'In Progress' ? <CheckCircle2 size={16} /> : <Play size={16} fill="currentColor" />}
+                    <button
+                        onClick={handleAction}
+                        disabled={loading}
+                        className={cn(
+                            "flex items-center gap-2 px-6 py-2 rounded-lg text-white text-sm font-semibold transition-all shadow-md active:scale-95 disabled:opacity-70 disabled:cursor-wait",
+                            task.status === 'In Progress' ? "bg-blue-600 hover:bg-blue-700" : "bg-teal-600 hover:bg-teal-700"
+                        )}>
+                        {loading ? (
+                            <div className="h-4 w-4 border-2 border-white/30 border-b-white rounded-full animate-spin"></div>
+                        ) : (
+                            task.status === 'In Progress' ? <CheckCircle2 size={16} /> : <Play size={16} fill="currentColor" />
+                        )}
                         {task.status === 'In Progress' ? 'Mark Complete' : 'Start Task'}
                     </button>
                 )}

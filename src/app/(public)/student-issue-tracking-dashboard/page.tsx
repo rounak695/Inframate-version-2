@@ -7,8 +7,19 @@ import IssueList from './components/IssueList';
 import { PlusCircle } from 'lucide-react';
 import Link from 'next/link';
 
+import { useFetch } from '@/hooks/useFetch';
+import { IssueService } from '@/lib/api/services/issues';
+import { Issue } from '@/types';
+
 export default function StudentIssueTrackingDashboard() {
     const [filter, setFilter] = useState('All');
+    const { data: issues, loading, error } = useFetch<Issue[]>(
+        '/issues',
+        {
+            mockData: IssueService.mockData as Issue[],
+            mockDelay: 800
+        }
+    );
 
     return (
         <div className="p-6 lg:p-8 max-w-5xl mx-auto">
@@ -35,7 +46,18 @@ export default function StudentIssueTrackingDashboard() {
                 </div>
 
                 <QuickActionFilter currentFilter={filter} setFilter={setFilter} />
-                <IssueList filter={filter} />
+
+                {loading && (
+                    <div className="flex justify-center py-12">
+                        <div className="animate-spin rounded-full h-8 w-8 border-b-2 border-primary"></div>
+                    </div>
+                )}
+
+                {error && <p className="text-red-500 text-center py-4">Failed to load issues.</p>}
+
+                {!loading && issues && (
+                    <IssueList filter={filter} issues={issues} />
+                )}
             </div>
         </div>
     );
