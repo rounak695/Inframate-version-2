@@ -1,7 +1,4 @@
-/* 1. Imports FIRST - strict CSS rule for @import */
 @import url('https://fonts.googleapis.com/css2?family=Inter:wght@800&family=Manrope:wght@400&display=swap');
-
-/* 2. Tailwind Import SECOND */
 @import "tailwindcss";
 
 /* 3. Theme/Variables THIRD */
@@ -42,7 +39,8 @@
     /* Fonts - Brand Kit */
     --font-heading: "Inter", sans-serif;
     --font-sans: "Manrope", sans-serif;
-    --font-mono: "Manrope", monospace; /* Fallback/Choice if mono not specified, usually stick to system or generic */
+    --font-mono: "Manrope", monospace;
+    /* Fallback/Choice if mono not specified, usually stick to system or generic */
 }
 
 /* Light Mode Defaults - Strict Brand Palette Implementation */
@@ -51,10 +49,12 @@
 
     /* Primary Brand Colour: #FF7433 (Orange) */
     --color-primary: #FF7433;
-    --color-primary-foreground: #FFFFFF; /* White */
+    --color-primary-foreground: #FFFFFF;
+    /* White */
 
     /* Secondary/Sage Brand Colors */
-    --color-secondary: #59886B; /* Sage */
+    --color-secondary: #59886B;
+    /* Sage */
     --color-secondary-foreground: #FFFFFF;
 
     /* Accent */
@@ -62,23 +62,28 @@
     --color-accent-foreground: #FFFFFF;
 
     /* Backgrounds */
-    --color-background: #F6F7F9; /* Ghost White */
-    --color-foreground: #0E1B0E; /* Deep Black */
+    --color-background: #F6F7F9;
+    /* Ghost White */
+    --color-foreground: #0E1B0E;
+    /* Deep Black */
 
     /* Cards & Surfaces */
-    --color-card: #FFFFFF; /* White */
+    --color-card: #FFFFFF;
+    /* White */
     --color-card-foreground: #0E1B0E;
     --color-popover: #FFFFFF;
     --color-popover-foreground: #0E1B0E;
 
     /* Muted / Neutral */
     --color-muted: #F6F7F9;
-    --color-muted-foreground: #8A8F98; /* Slate */
+    --color-muted-foreground: #8A8F98;
+    /* Slate */
 
     /* States */
     --color-destructive: #DC2626;
     --color-destructive-foreground: #FFFFFF;
-    --color-success: #59886B; /* Sage */
+    --color-success: #59886B;
+    /* Sage */
     --color-success-foreground: #FFFFFF;
     --color-warning: #D97706;
     --color-warning-foreground: #FFFFFF;
@@ -86,9 +91,11 @@
     --color-error-foreground: #FFFFFF;
 
     /* Borders & Inputs */
-    --color-border: #E5E7EB; /* Light border default, can be adjusted */
+    --color-border: #E5E7EB;
+    /* Light border default, can be adjusted */
     --color-input: #FFFFFF;
-    --color-ring: rgba(255, 116, 51, 0.4); /* Primary with opacity */
+    --color-ring: rgba(255, 116, 51, 0.4);
+    /* Primary with opacity */
 
     /* Radius - Clean and Geometric */
     --radius-sm: 4px;
@@ -107,23 +114,31 @@
         --color-primary-foreground: #0E1B0E;
 
         /* Secondary (Green Brand) */
-        --color-secondary: #59886B; /* Sage */
+        --color-secondary: #59886B;
+        /* Sage */
         --color-secondary-foreground: #FFFFFF;
 
         /* Backgrounds */
-        --color-background: #0E1B0E; /* Deep Black */
-        --color-foreground: #FFFFFF; /* White */
+        --color-background: #0E1B0E;
+        /* Deep Black */
+        --color-foreground: #FFFFFF;
+        /* White */
 
         /* Cards & Surfaces */
-        --color-card: #4B5A4B; /* Dark Sage */
-        --color-card-foreground: #FFFFFF; /* White */
-        
+        --color-card: #4B5A4B;
+        /* Dark Sage */
+        --color-card-foreground: #FFFFFF;
+        /* White */
+
         /* Muted */
-        --color-muted: #1F2E23; /* Darker tone */
-        --color-muted-foreground: #8A8F98; /* Slate */
+        --color-muted: #1F2E23;
+        /* Darker tone */
+        --color-muted-foreground: #8A8F98;
+        /* Slate */
 
         /* Borders */
-        --color-border: #59886B; /* Sage for borders in dark mode? Or subtle? Let's go subtle based on Dark Sage */
+        --color-border: #59886B;
+        /* Sage for borders in dark mode? Or subtle? Let's go subtle based on Dark Sage */
         --color-input: #4B5A4B;
         --color-ring: rgba(255, 116, 51, 0.4);
     }
@@ -139,7 +154,8 @@
         background-color: var(--color-background);
         color: var(--color-foreground);
         font-family: var(--font-sans);
-        font-weight: 400; /* Body Light/Regular */
+        font-weight: 400;
+        /* Body Light/Regular */
         font-size: 16px;
         line-height: 1.6;
         -webkit-font-smoothing: antialiased;
@@ -153,9 +169,11 @@
     h5,
     h6 {
         font-family: var(--font-heading);
-        font-weight: 800; /* Bold */
+        font-weight: 800;
+        /* Bold */
         color: var(--color-foreground);
-        letter-spacing: -0.02em; /* Geometric feel */
+        letter-spacing: -0.02em;
+        /* Geometric feel */
     }
 
     /* Font Utilities */
@@ -166,7 +184,8 @@
     }
 
     .font-data {
-        font-family: var(--font-mono); /* Mapped to Manrope for consistency/geo feel or system mono */
+        font-family: var(--font-mono);
+        /* Mapped to Manrope for consistency/geo feel or system mono */
         font-size: 0.875rem;
         font-feature-settings: 'tnum' on, 'lnum' on;
     }

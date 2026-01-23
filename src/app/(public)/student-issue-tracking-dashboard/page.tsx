@@ -1,6 +1,6 @@
 'use client';
 
-import React, { useState } from 'react';
+import React, { useState, useEffect } from 'react';
 import PersonalStats from './components/PersonalStats';
 import QuickActionFilter from './components/QuickActionFilter';
 import IssueList from './components/IssueList';
@@ -10,16 +10,56 @@ import Link from 'next/link';
 import { useFetch } from '@/hooks/useFetch';
 import { IssueService } from '@/lib/api/services/issues';
 import { Issue } from '@/types';
+import { createClient } from '@/lib/supabase';
 
 export default function StudentIssueTrackingDashboard() {
     const [filter, setFilter] = useState('All');
-    const { data: issues, loading, error } = useFetch<Issue[]>(
-        '/issues',
-        {
-            mockData: IssueService.mockData as Issue[],
-            mockDelay: 800
-        }
-    );
+    const [issues, setIssues] = useState<Issue[]>([]);
+    const [loading, setLoading] = useState(true);
+    const [error, setError] = useState<string | null>(null);
+
+    useEffect(() => {
+        const fetchIssues = async () => {
+            try {
+                const supabase = createClient();
+                const { data, error } = await supabase
+                    .from('issues')
+                    .select(`
+                        *,
+                        assigned_profile:profiles!assigned_to(name)
+                    `)
+                    .order('created_at', { ascending: false });
+
+                if (error) throw error;
+
+                if (data) {
+                    const mappedIssues: Issue[] = data.map((item: any) => ({
+                        id: item.ticket_code || item.id.substring(0, 8),
+                        title: item.title,
+                        description: item.description,
+                        category: item.category,
+                        priority: item.priority,
+                        status: item.status,
+                        createdAt: new Date(item.created_at).toLocaleDateString(),
+                        updatedAt: new Date(item.updated_at).toLocaleDateString(),
+                        location: item.location,
+                        reporterId: item.reporter_id,
+                        assignedTo: item.assigned_profile?.name || 'Unassigned',
+                        sla: item.sla ? String(item.sla) : undefined,
+                        step: item.step ?? 0,
+                    }));
+                    setIssues(mappedIssues);
+                }
+            } catch (err: any) {
+                console.error('Error fetching issues:', err);
+                setError(err.message);
+            } finally {
+                setLoading(false);
+            }
+        };
+
+        fetchIssues();
+    }, []);
 
     return (
         <div className="p-4 lg:p-8 max-w-5xl mx-auto">

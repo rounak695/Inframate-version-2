@@ -3,12 +3,15 @@
 import React, { createContext, useContext, useState, useEffect } from 'react';
 import { User, UserRole } from '@/types';
 import { useRouter } from 'next/navigation';
+import { createClient } from '@/lib/supabase';
+import { User as SupabaseUser, AuthChangeEvent, Session, AuthError } from '@supabase/supabase-js';
 
 interface AuthContextType {
     user: User | null;
     isLoading: boolean;
-    login: (role: UserRole) => Promise<void>;
-    logout: () => void;
+    loginWithOtp: (email: string) => Promise<{ error: AuthError | null }>;
+    loginWithGoogle: () => Promise<{ error: AuthError | null }>;
+    logout: () => Promise<void>;
     isAuthenticated: boolean;
 }
 
@@ -18,47 +21,87 @@ export function AuthProvider({ children }: { children: React.ReactNode }) {
     const [user, setUser] = useState<User | null>(null);
     const [isLoading, setIsLoading] = useState(true);
     const router = useRouter();
+    const supabase = createClient();
 
     useEffect(() => {
-        // Hydrate from localStorage on mount
-        const storedUser = localStorage.getItem('inframate_user');
-        if (storedUser) {
-            // eslint-disable-next-line react-hooks/set-state-in-effect
-            setUser(JSON.parse(storedUser));
-        }
-        setIsLoading(false);
-    }, []);
+        const fetchProfile = async (sessionUser: SupabaseUser) => {
+            try {
+                const { data, error } = await supabase
+                    .from('profiles')
+                    .select('*')
+                    .eq('id', sessionUser.id)
+                    .single();
 
-    const login = async (role: UserRole) => {
-        setIsLoading(true);
-        // MOCK LOGIN LOGIC (Simulating real backend response)
-        // In real app, this would call ApiClient.post('/auth/login', credentials)
-        await new Promise(resolve => setTimeout(resolve, 600));
-
-        const mockUser: User = {
-            id: 'demo-user-123',
-            name: role === 'student' ? 'Demo Student' :
-                role === 'staff' ? 'Demo Staff' :
-                    role === 'admin' ? 'Demo Admin' : 'Super Admin',
-            email: `demo.${role}@inframate.com`,
-            role: role,
-            campusId: 'campus-mns'
+                if (data) {
+                    const appUser: User = {
+                        id: data.id,
+                        name: data.name,
+                        email: data.email,
+                        role: data.role as UserRole,
+                        campusId: data.campus_id,
+                        avatar: data.avatar
+                    };
+                    setUser(appUser);
+                } else {
+                    console.warn('No profile found for user', sessionUser.id);
+                }
+            } catch (error) {
+                console.error('Error fetching profile:', error);
+            }
         };
 
-        setUser(mockUser);
-        localStorage.setItem('inframate_user', JSON.stringify(mockUser));
-        setIsLoading(false);
+        const initializeAuth = async () => {
+            const { data: { session } } = await supabase.auth.getSession();
+            if (session?.user) {
+                await fetchProfile(session.user);
+            }
+            setIsLoading(false);
 
-        // Redirect based on role
-        if (role === 'super-admin') router.push('/command-center');
-        else if (role === 'admin') router.push('/admin/dashboard');
-        else if (role === 'student') router.push('/student-issue-tracking-dashboard');
-        else if (role === 'staff') router.push('/staff-mobile-task-management-interface');
+            const { data: { subscription } } = supabase.auth.onAuthStateChange(async (event: AuthChangeEvent, session: Session | null) => {
+                if (session?.user) {
+                    await fetchProfile(session.user);
+                } else {
+                    setUser(null);
+                }
+                setIsLoading(false);
+            });
+
+            return () => {
+                subscription.unsubscribe();
+            };
+        };
+
+        initializeAuth();
+    }, []); // supabase is stable, router is stable
+
+    const loginWithOtp = async (email: string) => {
+        setIsLoading(true);
+        const { error } = await supabase.auth.signInWithOtp({
+            email,
+            options: {
+                emailRedirectTo: `${window.location.origin}/auth/callback`,
+            },
+        });
+        setIsLoading(false);
+        return { error };
     };
 
-    const logout = () => {
+    const loginWithGoogle = async () => {
+        setIsLoading(true);
+        const { error } = await supabase.auth.signInWithOAuth({
+            provider: 'google',
+            options: {
+                redirectTo: `${window.location.origin}/auth/callback`,
+            },
+        });
+        // User will be redirected, so loading state might persist until unmount
+        // setIsLoading(false); // Optional, depending on UX pref
+        return { error };
+    };
+
+    const logout = async () => {
+        await supabase.auth.signOut();
         setUser(null);
-        localStorage.removeItem('inframate_user');
         router.push('/login');
     };
 
@@ -66,7 +109,8 @@ export function AuthProvider({ children }: { children: React.ReactNode }) {
         <AuthContext.Provider value={{
             user,
             isLoading,
-            login,
+            loginWithOtp,
+            loginWithGoogle,
             logout,
             isAuthenticated: !!user
         }}>
