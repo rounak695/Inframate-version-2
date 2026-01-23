@@ -10,7 +10,7 @@ import RoleBasedHeader from '@/components/common/RoleBasedHeader';
 export default function SuperAdminCommandCenter() {
     return (
         <div className="min-h-screen bg-background pb-20">
-            <RoleBasedHeader role="super-admin" userName="Super Admin" isOnline={true} />
+            {/* RoleBasedHeader removed - handled by GlobalShell */}
 
             <div className="px-4 py-8 md:px-6 lg:px-8 max-w-[1600px] mx-auto space-y-8">
                 {/* Page Header */}

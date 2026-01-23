@@ -10,13 +10,9 @@ import QuickActionLauncher from '@/components/common/QuickActionLauncher';
 
 export default function AdminIssueManagementGridPage() {
     return (
-        <div className="flex h-screen w-full flex-col bg-background text-foreground overflow-hidden">
-            <RoleBasedHeader
-                role="admin"
-                userName="Admin User"
-                campusName="Main Campus"
-                isOnline={true}
-            />
+        // Adjusted height to account for GlobalShell header (approx 64px)
+        <div className="flex h-[calc(100vh-64px)] w-full flex-col bg-background text-foreground overflow-hidden">
+            {/* Header handled by GlobalShell */}
 
             <div className="flex flex-1 overflow-hidden">
                 <FilterSidebar />

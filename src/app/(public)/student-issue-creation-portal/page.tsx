@@ -10,11 +10,7 @@ export const metadata: Metadata = {
 export default function StudentIssueCreationPortalPage() {
     return (
         <div className="min-h-screen bg-background">
-            <RoleBasedHeader
-                role="student"
-                userName="Priya Sharma"
-                isOnline={true}
-            />
+            {/* Header handled by GlobalLayout */}
             <main>
                 <StudentIssueCreation />
             </main>

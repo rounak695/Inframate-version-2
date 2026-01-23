@@ -25,7 +25,7 @@ export default function StaffMobileTaskManagementInterfacePage() {
 
     return (
         <div className="min-h-screen bg-background">
-            <RoleBasedHeader role="staff" campusName={currentCampus.name} userName="Rajesh Kumar" isOnline={true} />
+            {/* Header handled by GlobalShell */}
 
             <main className="mx-auto max-w-7xl px-4 py-6 sm:px-6 lg:px-8">
                 <div className="mb-6 flex flex-col gap-4 lg:flex-row lg:items-center lg:justify-between">
