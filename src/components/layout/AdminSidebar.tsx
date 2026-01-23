@@ -42,15 +42,19 @@ export default function AdminSidebar({ isCollapsed, toggleCollapse }: AdminSideb
     return (
         <aside
             className={cn(
-                "fixed left-0 top-0 h-screen bg-[#0E1B0E] border-r border-[#1F2E23] transition-all duration-300 z-50 flex flex-col shadow-xl",
+                "fixed left-0 top-0 h-screen bg-card border-r border-border transition-all duration-300 z-50 flex flex-col shadow-xl",
                 isCollapsed ? "w-16" : "w-64"
             )}
         >
             {/* Logo */}
-            <div className="h-16 flex items-center px-4 border-b border-[#1F2E23] bg-[#0E1B0E]">
+            <div className="h-16 flex items-center px-4 border-b border-border bg-card">
                 <div className="flex items-center gap-3 overflow-hidden">
-                    <div className="h-8 w-8 rounded-lg bg-[#FF7433] flex items-center justify-center text-white font-bold flex-shrink-0">
-                        IM
+                    <div className="relative h-8 w-8 flex-shrink-0">
+                        <img
+                            src="/inframate-shield-logo.png"
+                            alt="Logo"
+                            className="h-full w-full object-contain"
+                        />
                     </div>
                     {!isCollapsed && (
                         <span className="font-heading font-bold text-lg text-white truncate">
@@ -65,7 +69,7 @@ export default function AdminSidebar({ isCollapsed, toggleCollapse }: AdminSideb
                 {navSections.map((section, idx) => (
                     <div key={idx}>
                         {!isCollapsed && (
-                            <div className="px-3 mb-2 text-[10px] font-bold text-[#8A8F98] uppercase tracking-wider">
+                            <div className="px-3 mb-2 text-[10px] font-bold text-muted-foreground uppercase tracking-wider">
                                 {section.title}
                             </div>
                         )}
@@ -79,12 +83,12 @@ export default function AdminSidebar({ isCollapsed, toggleCollapse }: AdminSideb
                                         className={cn(
                                             "flex items-center gap-3 px-3 py-2.5 rounded-lg text-sm font-medium transition-colors group relative",
                                             isActive
-                                                ? "bg-[#59886B]/20 text-[#59886B]"
-                                                : "text-[#8A8F98] hover:bg-[#FFFFFF]/5 hover:text-white"
+                                                ? "bg-primary/10 text-primary"
+                                                : "text-muted-foreground hover:bg-muted hover:text-foreground"
                                         )}
                                         title={isCollapsed ? item.label : undefined}
                                     >
-                                        <item.icon size={20} className={cn("flex-shrink-0", isActive ? "text-[#59886B]" : "text-[#8A8F98] group-hover:text-white")} />
+                                        <item.icon size={20} className={cn("flex-shrink-0", isActive ? "text-primary" : "text-muted-foreground group-hover:text-foreground")} />
                                         {!isCollapsed && (
                                             <span className="truncate">{item.label}</span>
                                         )}
@@ -97,16 +101,16 @@ export default function AdminSidebar({ isCollapsed, toggleCollapse }: AdminSideb
             </nav>
 
             {/* Footer / User */}
-            <div className="border-t border-[#1F2E23] p-4 bg-[#0E1B0E]">
+            <div className="border-t border-border p-4 bg-card">
                 <button
                     onClick={toggleCollapse}
-                    className="w-full flex items-center justify-center p-2 mb-4 rounded-lg text-[#8A8F98] hover:bg-[#FFFFFF]/5 hover:text-white transition-colors"
+                    className="w-full flex items-center justify-center p-2 mb-4 rounded-lg text-muted-foreground hover:bg-muted hover:text-foreground transition-colors"
                 >
                     {isCollapsed ? <ChevronRight size={18} /> : <ChevronLeft size={18} />}
                 </button>
 
                 <div className="flex items-center gap-3">
-                    <div className="h-9 w-9 rounded-full bg-[#4B5A4B] flex items-center justify-center text-xs font-bold text-white border border-[#1F2E23] flex-shrink-0">
+                    <div className="h-9 w-9 rounded-full bg-muted flex items-center justify-center text-xs font-bold text-foreground border border-border flex-shrink-0">
                         AD
                     </div>
                     {!isCollapsed && (

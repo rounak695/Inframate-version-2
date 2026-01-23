@@ -13,7 +13,7 @@ export const metadata: Metadata = {
   description: 'Campus Infrastructure Management System',
   icons: {
     icon: [
-      { url: '/favicon.ico', type: 'image/x-icon' }
+      { url: '/inframate-shield-logo.png', type: 'image/png' }
     ],
   },
 };

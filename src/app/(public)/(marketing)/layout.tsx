@@ -10,7 +10,7 @@ export default function PublicLayout({
             {/* Optional: Minimal Navigation for Public Pages could go here */}
             <nav className="flex items-center justify-between px-6 py-4 absolute top-0 left-0 right-0 z-50">
                 <div className="flex items-center gap-2">
-                    <div className="h-8 w-8 bg-[#FF7433] rounded-lg"></div>
+                    <img src="/inframate-shield-logo.png" alt="Inframate Logo" className="h-8 w-8 object-contain" />
                     <span className="font-heading font-bold text-xl">Inframate</span>
                 </div>
                 <div>

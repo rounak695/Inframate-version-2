@@ -97,8 +97,12 @@ export default function Sidebar({ isCollapsed, toggleCollapse, userRole = 'admin
             {/* Logo Section */}
             <div className="h-16 flex items-center px-4 border-b border-border">
                 <div className="flex items-center gap-3 overflow-hidden">
-                    <div className="h-8 w-8 rounded-lg bg-primary flex items-center justify-center text-primary-foreground font-bold flex-shrink-0">
-                        IM
+                    <div className="relative h-8 w-8 flex-shrink-0 transition-transform hover:scale-105">
+                        <img
+                            src="/inframate-shield-logo.png"
+                            alt="Logo"
+                            className="h-full w-full object-contain drop-shadow-md"
+                        />
                     </div>
                     {!isCollapsed && (
                         <span className="font-heading font-bold text-lg text-foreground truncate">

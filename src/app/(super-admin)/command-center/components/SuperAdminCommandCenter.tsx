@@ -61,7 +61,7 @@ export default function SuperAdminCommandCenter() {
                             <LayoutDashboard size={16} /> All Campuses <ChevronDown size={14} />
                         </button>
                         <div className="flex items-center gap-2 px-3 py-2 bg-background border border-border rounded-lg shadow-sm">
-                            <span className="h-2 w-2 rounded-full bg-green-500 animate-pulse"></span>
+                            <span className="h-2 w-2 rounded-full bg-success animate-pulse"></span>
                             <span className="text-sm font-bold text-muted-foreground">Online</span>
                         </div>
                     </div>
@@ -86,7 +86,7 @@ export default function SuperAdminCommandCenter() {
                                     {['Overview', 'Geographic View', 'Integrations', 'Bulk Operations'].map((tab, i) => (
                                         <button
                                             key={tab}
-                                            className={`px-4 py-2 rounded-md text-sm font-bold transition-all ${i === 0 ? 'bg-teal-600 text-white shadow-sm' : 'text-muted-foreground hover:text-foreground hover:bg-background/50'}`}
+                                            className={`px-4 py-2 rounded-md text-sm font-bold transition-all ${i === 0 ? 'bg-secondary text-secondary-foreground shadow-sm' : 'text-muted-foreground hover:text-foreground hover:bg-background/50'}`}
                                         >
                                             {tab}
                                         </button>
@@ -96,7 +96,7 @@ export default function SuperAdminCommandCenter() {
                                 {/* Advanced Filters */}
                                 <div className="rounded-xl border border-border bg-card p-4">
                                     <div className="flex items-center justify-between cursor-pointer hover:opacity-80">
-                                        <div className="flex items-center gap-2 text-teal-600">
+                                        <div className="flex items-center gap-2 text-primary">
                                             <Filter size={18} />
                                             <span className="font-bold text-sm">Advanced Filters</span>
                                         </div>
@@ -116,7 +116,7 @@ export default function SuperAdminCommandCenter() {
 
             {/* Floating Action Button for Report */}
             <div className="fixed bottom-8 right-8">
-                <button className="h-14 w-14 rounded-full bg-teal-700 text-white shadow-xl flex items-center justify-center hover:scale-105 transition-transform hover:bg-teal-800">
+                <button className="h-14 w-14 rounded-full bg-primary text-primary-foreground shadow-xl flex items-center justify-center hover:scale-105 transition-transform hover:bg-primary/90">
                     <Download size={24} />
                 </button>
             </div>

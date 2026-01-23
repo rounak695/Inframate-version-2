@@ -15,7 +15,8 @@ import {
     Pencil,
     Download,
     Filter,
-    Search
+    Search,
+    ChevronDown
 } from 'lucide-react';
 import { cn } from '@/lib/utils';
 import AppImage from '@/components/ui/AppImage';
@@ -122,11 +123,11 @@ const issues = [
 
 const getStatusBadge = (status: string) => {
     const styles: Record<string, string> = {
-        'Submitted': 'text-blue-500 bg-blue-50 border-blue-100',
-        'Assigned': 'text-primary bg-orange-50 border-orange-100', // Using Brand Orange for 'Assigned'/Active
-        'In Progress': 'text-warning bg-yellow-50 border-yellow-100',
-        'Resolved': 'text-secondary bg-green-50 border-green-100', // Using Brand Green
-        'Verified': 'text-secondary bg-green-50 border-green-100'
+        'Submitted': 'text-primary/70 bg-primary/5 border-primary/10',
+        'Assigned': 'text-primary bg-primary/10 border-primary/20',
+        'In Progress': 'text-warning bg-warning/10 border-warning/20',
+        'Resolved': 'text-success bg-success/10 border-success/20',
+        'Verified': 'text-success bg-success/10 border-success/20'
     };
     // Fallback or specific override
     const badgeClass = styles[status] || 'text-muted-foreground bg-muted border-border';
@@ -140,10 +141,10 @@ const getStatusBadge = (status: string) => {
 
 const getPriorityBadge = (prio: string) => {
     const styles: Record<string, string> = {
-        'Critical': 'bg-red-50 text-red-600 border-red-200',
-        'High': 'bg-orange-50 text-orange-600 border-orange-200',
-        'Medium': 'bg-blue-50 text-blue-600 border-blue-200',
-        'Low': 'bg-gray-50 text-gray-600 border-gray-200'
+        'Critical': 'bg-destructive/10 text-destructive border-destructive/20',
+        'High': 'bg-warning/10 text-warning border-warning/20',
+        'Medium': 'bg-primary/5 text-primary/80 border-primary/10',
+        'Low': 'bg-muted text-muted-foreground border-border'
     };
     return (
         <span className={cn("inline-flex items-center px-2.5 py-1 rounded-md text-xs font-semibold border shadow-sm transition-transform hover:scale-105", styles[prio])}>
@@ -151,8 +152,6 @@ const getPriorityBadge = (prio: string) => {
         </span>
     );
 };
-
-const ChevronDownIcon = ({ size }: { size: number }) => <svg width={size} height={size} viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"><path d="m6 9 6 6 6-6" /></svg>;
 
 
 export default function IssueDataGrid() {
@@ -177,14 +176,14 @@ export default function IssueDataGrid() {
             {/* Grid Header */}
             <div className="grid grid-cols-[auto_1.5fr_1.5fr_2fr_1.5fr_1.2fr_1.2fr_1.5fr_1.2fr_0.8fr_1fr] gap-4 px-6 py-4 border-b border-border bg-muted/30 text-xs font-bold text-muted-foreground uppercase tracking-wider items-center select-none">
                 <div className="w-5"><input type="checkbox" className="rounded border-gray-300 text-primary focus:ring-primary shadow-sm" /></div>
-                <div className="flex items-center gap-1 cursor-pointer hover:text-foreground transition-colors group">Ticket ID <ChevronDownIcon size={12} className="opacity-0 group-hover:opacity-100 transition-opacity" /></div>
-                <div className="flex items-center gap-1 cursor-pointer hover:text-foreground transition-colors group">Submitted <ChevronDownIcon size={12} className="opacity-0 group-hover:opacity-100 transition-opacity" /></div>
+                <div className="flex items-center gap-1 cursor-pointer hover:text-foreground transition-colors group">Ticket ID <ChevronDown size={12} className="opacity-0 group-hover:opacity-100 transition-opacity" /></div>
+                <div className="flex items-center gap-1 cursor-pointer hover:text-foreground transition-colors group">Submitted <ChevronDown size={12} className="opacity-0 group-hover:opacity-100 transition-opacity" /></div>
                 <div className="font-semibold">Student</div>
-                <div className="flex items-center gap-1 cursor-pointer hover:text-foreground transition-colors group">Category <ChevronDownIcon size={12} className="opacity-0 group-hover:opacity-100 transition-opacity" /></div>
-                <div className="flex items-center gap-1 cursor-pointer hover:text-foreground transition-colors group">Priority <ChevronDownIcon size={12} className="opacity-0 group-hover:opacity-100 transition-opacity" /></div>
-                <div className="flex items-center gap-1 cursor-pointer hover:text-foreground transition-colors group">Status <ChevronDownIcon size={12} className="opacity-0 group-hover:opacity-100 transition-opacity" /></div>
+                <div className="flex items-center gap-1 cursor-pointer hover:text-foreground transition-colors group">Category <ChevronDown size={12} className="opacity-0 group-hover:opacity-100 transition-opacity" /></div>
+                <div className="flex items-center gap-1 cursor-pointer hover:text-foreground transition-colors group">Priority <ChevronDown size={12} className="opacity-0 group-hover:opacity-100 transition-opacity" /></div>
+                <div className="flex items-center gap-1 cursor-pointer hover:text-foreground transition-colors group">Status <ChevronDown size={12} className="opacity-0 group-hover:opacity-100 transition-opacity" /></div>
                 <div className="font-semibold">Assigned To</div>
-                <div className="flex items-center gap-1 cursor-pointer hover:text-foreground transition-colors group">SLA Timer <ChevronDownIcon size={12} className="opacity-0 group-hover:opacity-100 transition-opacity" /></div>
+                <div className="flex items-center gap-1 cursor-pointer hover:text-foreground transition-colors group">SLA Timer <ChevronDown size={12} className="opacity-0 group-hover:opacity-100 transition-opacity" /></div>
                 <div className="font-semibold text-center">Proof</div>
                 <div className="font-semibold text-right pr-4">Actions</div>
             </div>
@@ -203,7 +202,7 @@ export default function IssueDataGrid() {
                         </div>
 
                         <div className="flex items-center gap-3">
-                            <div className="h-9 w-9 rounded-full bg-gray-100 flex items-center justify-center text-xs font-bold text-gray-700 ring-2 ring-white shadow-sm">
+                            <div className="h-9 w-9 rounded-full bg-muted flex items-center justify-center text-xs font-bold text-muted-foreground ring-2 ring-background shadow-sm">
                                 {issue.student.avatar}
                             </div>
                             <div>
@@ -226,7 +225,7 @@ export default function IssueDataGrid() {
                         <div>
                             {issue.assignee ? (
                                 <div className="flex items-center gap-2">
-                                    <div className="h-7 w-7 rounded-full bg-gray-100 flex items-center justify-center text-[10px] font-bold text-gray-700 ring-1 ring-white shadow-sm">
+                                    <div className="h-7 w-7 rounded-full bg-muted flex items-center justify-center text-[10px] font-bold text-muted-foreground ring-1 ring-background shadow-sm">
                                         {issue.assignee.avatar}
                                     </div>
                                     <div className="text-xs font-medium text-foreground">
@@ -241,8 +240,8 @@ export default function IssueDataGrid() {
                         </div>
 
                         <div className={cn("text-xs font-bold flex items-center gap-1.5 px-2 py-1 rounded w-fit",
-                            issue.sla.status === 'danger' ? 'text-red-700 bg-red-50' :
-                                issue.sla.status === 'warning' ? 'text-orange-700 bg-orange-50' : 'text-green-700 bg-green-50')}>
+                            issue.sla.status === 'danger' ? 'text-destructive bg-destructive/10' :
+                                issue.sla.status === 'warning' ? 'text-warning bg-warning/10' : 'text-success bg-success/10')}>
                             {issue.sla.status === 'danger' ? <Clock size={12} /> : <CircleCheck size={12} />}
                             {issue.sla.val}
                         </div>
@@ -253,7 +252,7 @@ export default function IssueDataGrid() {
                                     <Eye size={14} />
                                 </button>
                             ) : (
-                                <span className="h-1.5 w-1.5 rounded-full bg-gray-300"></span>
+                                <span className="h-1.5 w-1.5 rounded-full bg-muted-foreground/30"></span>
                             )}
                         </div>
 

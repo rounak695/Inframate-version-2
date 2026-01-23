@@ -1,7 +1,7 @@
 'use client';
 
 import React, { useState } from 'react';
-import { Integration } from '../data/mock-data';
+import { Integration } from '@/types';
 import { X, Save, RefreshCw, Trash2, ExternalLink, CheckCircle, Lock } from 'lucide-react';
 
 interface IntegrationConfigPanelProps {

@@ -31,10 +31,9 @@ export default function IssueList({ filter, issues }: { filter: string, issues: 
                             <div className="flex items-center gap-3">
                                 <span className="px-2 py-1 rounded bg-muted text-[10px] font-mono font-bold text-foreground ml-0.5">{issue.id}</span>
                                 <span className={cn(
-                                    "px-2 py-0.5 rounded-full text-[10px] font-bold uppercase",
-                                    issue.priority === 'High' ? "bg-red-50 text-red-600" :
-                                        issue.priority === 'Medium' ? "bg-amber-50 text-amber-600" :
-                                            "bg-blue-50 text-blue-600"
+                                    issue.priority === 'High' ? "bg-destructive/10 text-destructive" :
+                                        issue.priority === 'Medium' ? "bg-warning/10 text-warning" :
+                                            "bg-primary/10 text-primary"
                                 )}>
                                     {issue.priority}
                                 </span>
@@ -49,7 +48,7 @@ export default function IssueList({ filter, issues }: { filter: string, issues: 
                                 <ChevronRight size={16} className="opacity-0 -ml-2 group-hover:opacity-100 group-hover:ml-0 transition-all text-primary" />
                             </h3>
                             <div className="flex items-center gap-1.5 text-xs text-muted-foreground mt-1">
-                                <MapPin size={12} />
+                                <MapPin size={12} className="text-primary" />
                                 {issue.location}
                             </div>
                         </div>
@@ -86,7 +85,7 @@ export default function IssueList({ filter, issues }: { filter: string, issues: 
                         {/* Footer: Assigned & SLA */}
                         <div className="pt-4 border-t border-border flex items-center justify-between">
                             <div className="flex items-center gap-2">
-                                <div className="h-6 w-6 rounded-full bg-indigo-100 flex items-center justify-center text-indigo-700 text-[10px] font-bold">
+                                <div className="h-6 w-6 rounded-full bg-muted flex items-center justify-center text-foreground text-[10px] font-bold border border-border">
                                     {issue.assignedTo.charAt(0)}
                                 </div>
                                 <div className="flex flex-col">
@@ -97,7 +96,7 @@ export default function IssueList({ filter, issues }: { filter: string, issues: 
 
                             <div className={cn(
                                 "flex items-center gap-1.5 text-[10px] font-bold rounded px-2 py-1",
-                                issue.status === 'Resolved' ? "bg-green-50 text-green-600" : "bg-amber-50 text-amber-600 animate-pulse"
+                                issue.status === 'Resolved' ? "bg-success/10 text-success" : "bg-warning/10 text-warning animate-pulse"
                             )}>
                                 <Clock size={12} />
                                 {issue.sla}

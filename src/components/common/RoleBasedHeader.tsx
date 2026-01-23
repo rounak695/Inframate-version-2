@@ -49,8 +49,12 @@ export default function RoleBasedHeader({ role, userName = 'User', isOnline = tr
                 {/* Left Section: Logo & Context */}
                 <div className="flex items-center gap-4">
                     <div className="flex items-center gap-2 cursor-pointer group" onClick={() => router.push('/')}>
-                        <div className="h-8 w-8 rounded-lg bg-primary flex items-center justify-center shadow-warm transition-transform group-hover:scale-105">
-                            <span className="font-heading font-bold text-white text-lg">I</span>
+                        <div className="relative h-8 w-8 transition-transform group-hover:scale-105">
+                            <img
+                                src="/inframate-shield-logo.png"
+                                alt="Inframate Logo"
+                                className="h-full w-full object-contain drop-shadow-md"
+                            />
                         </div>
                         <span className="hidden text-xl font-heading font-bold text-foreground tracking-tight lg:block group-hover:text-primary transition-colors">
                             Inframate

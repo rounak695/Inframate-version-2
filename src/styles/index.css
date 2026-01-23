@@ -1,8 +1,5 @@
 /* 1. Imports FIRST - strict CSS rule for @import */
-@import url('https://fonts.googleapis.com/css2?family=Lexend:wght@400;500;600;700&display=swap');
-@import url('https://fonts.googleapis.com/css2?family=Source+Sans+3:wght@400;500&display=swap');
-@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500&display=swap');
-@import url('https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500&display=swap');
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@800&family=Manrope:wght@400&display=swap');
 
 /* 2. Tailwind Import SECOND */
 @import "tailwindcss";
@@ -42,51 +39,46 @@
     --radius-lg: var(--radius-lg);
     --radius-xl: var(--radius-xl);
 
-    /* Fonts - Rocket.io replica mapping */
-    --font-sans: "Inter", "Source Sans 3", ui-sans-serif, system-ui;
-    --font-heading: "Lexend", sans-serif;
-    --font-mono: "JetBrains Mono", monospace;
+    /* Fonts - Brand Kit */
+    --font-heading: "Inter", sans-serif;
+    --font-sans: "Manrope", sans-serif;
+    --font-mono: "Manrope", monospace; /* Fallback/Choice if mono not specified, usually stick to system or generic */
 }
 
-/* Light Mode Defaults - Strict Palette Implementation */
+/* Light Mode Defaults - Strict Brand Palette Implementation */
 :root {
     color-scheme: light;
 
-    /* Primary (Orange Brand) */
+    /* Primary Brand Colour: #FF7433 (Orange) */
     --color-primary: #FF7433;
-    --color-primary-foreground: #FFFFFF;
+    --color-primary-foreground: #FFFFFF; /* White */
 
-    /* Secondary (Green Brand) */
-    --color-secondary: #59886B;
+    /* Secondary/Sage Brand Colors */
+    --color-secondary: #59886B; /* Sage */
     --color-secondary-foreground: #FFFFFF;
 
-    /* Accent (Can be used for highlights) */
+    /* Accent */
     --color-accent: #FF7433;
     --color-accent-foreground: #FFFFFF;
 
     /* Backgrounds */
-    --color-background: #F6F7F9;
-    /* Light Gray from palette */
-    --color-foreground: #0E1B0E;
-    /* Black/Darkest from palette */
+    --color-background: #F6F7F9; /* Ghost White */
+    --color-foreground: #0E1B0E; /* Deep Black */
 
     /* Cards & Surfaces */
-    --color-card: #FFFFFF;
-    /* White from palette */
+    --color-card: #FFFFFF; /* White */
     --color-card-foreground: #0E1B0E;
     --color-popover: #FFFFFF;
     --color-popover-foreground: #0E1B0E;
 
     /* Muted / Neutral */
-    --color-muted: #F1F5F9;
-    --color-muted-foreground: #8A8F98;
-    /* Mid Gray from palette */
+    --color-muted: #F6F7F9;
+    --color-muted-foreground: #8A8F98; /* Slate */
 
     /* States */
     --color-destructive: #DC2626;
     --color-destructive-foreground: #FFFFFF;
-    --color-success: #59886B;
-    /* Reusing Green */
+    --color-success: #59886B; /* Sage */
     --color-success-foreground: #FFFFFF;
     --color-warning: #D97706;
     --color-warning-foreground: #FFFFFF;
@@ -94,20 +86,18 @@
     --color-error-foreground: #FFFFFF;
 
     /* Borders & Inputs */
-    --color-border: #E5E7EB;
-    /* Light border */
+    --color-border: #E5E7EB; /* Light border default, can be adjusted */
     --color-input: #FFFFFF;
-    --color-ring: rgba(255, 116, 51, 0.4);
-    /* Primary with opacity */
+    --color-ring: rgba(255, 116, 51, 0.4); /* Primary with opacity */
 
-    /* Radius */
-    --radius-sm: 6px;
-    --radius-md: 10px;
-    --radius-lg: 14px;
-    --radius-xl: 20px;
+    /* Radius - Clean and Geometric */
+    --radius-sm: 4px;
+    --radius-md: 8px;
+    --radius-lg: 12px;
+    --radius-xl: 16px;
 }
 
-/* Dark Mode Overrides - Premium Dark Theme */
+/* Dark Mode Overrides - Premium Dark Theme derived from Palette */
 @media (prefers-color-scheme: dark) {
     :root {
         color-scheme: dark;
@@ -117,26 +107,24 @@
         --color-primary-foreground: #0E1B0E;
 
         /* Secondary (Green Brand) */
-        --color-secondary: #59886B;
+        --color-secondary: #59886B; /* Sage */
         --color-secondary-foreground: #FFFFFF;
 
         /* Backgrounds */
-        --color-background: #0E1B0E;
-        /* Darkest Green/Black from palette */
-        --color-foreground: #FFFFFF;
+        --color-background: #0E1B0E; /* Deep Black */
+        --color-foreground: #FFFFFF; /* White */
 
         /* Cards & Surfaces */
-        --color-card: #18261B;
-        /* Slightly lighter than background */
-        --color-card-foreground: #F6F7F9;
-
+        --color-card: #4B5A4B; /* Dark Sage */
+        --color-card-foreground: #FFFFFF; /* White */
+        
         /* Muted */
-        --color-muted: #1F2E23;
-        --color-muted-foreground: #8A8F98;
+        --color-muted: #1F2E23; /* Darker tone */
+        --color-muted-foreground: #8A8F98; /* Slate */
 
         /* Borders */
-        --color-border: #2A3C2F;
-        --color-input: #1F2E23;
+        --color-border: #59886B; /* Sage for borders in dark mode? Or subtle? Let's go subtle based on Dark Sage */
+        --color-input: #4B5A4B;
         --color-ring: rgba(255, 116, 51, 0.4);
     }
 }
@@ -151,6 +139,7 @@
         background-color: var(--color-background);
         color: var(--color-foreground);
         font-family: var(--font-sans);
+        font-weight: 400; /* Body Light/Regular */
         font-size: 16px;
         line-height: 1.6;
         -webkit-font-smoothing: antialiased;
@@ -164,26 +153,20 @@
     h5,
     h6 {
         font-family: var(--font-heading);
-        letter-spacing: -0.03em;
-        /* Tighter letter spacing as requested */
-        font-weight: 600;
+        font-weight: 800; /* Bold */
         color: var(--color-foreground);
+        letter-spacing: -0.02em; /* Geometric feel */
     }
 
-    p {
-        letter-spacing: -0.01em;
-    }
-
-    /* Font Utilities for direct usage */
+    /* Font Utilities */
     .font-caption {
         font-family: var(--font-sans);
         font-size: 0.875rem;
         line-height: 1.4;
-        letter-spacing: 0em;
     }
 
     .font-data {
-        font-family: var(--font-mono);
+        font-family: var(--font-mono); /* Mapped to Manrope for consistency/geo feel or system mono */
         font-size: 0.875rem;
         font-feature-settings: 'tnum' on, 'lnum' on;
     }

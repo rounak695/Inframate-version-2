@@ -76,31 +76,31 @@ export default function IssueFormSection() {
     return (
         <div className="space-y-6">
             {/* Campus Location */}
-            <div className="rounded-xl border border-border bg-card p-6 shadow-sm">
+            <div className="rounded-xl border border-border bg-card p-6 shadow-warm-sm">
                 <label className="mb-3 block text-sm font-bold text-foreground flex items-center gap-2">
-                    <MapPin size={16} /> Campus Location <span className="text-red-500">*</span>
+                    <MapPin size={16} className="text-primary" /> Campus Location <span className="text-destructive">*</span>
                 </label>
                 <div className="relative">
                     <select
                         value={selectedCampus}
                         onChange={e => setSelectedCampus(e.target.value)}
-                        className="w-full appearance-none rounded-lg border border-border bg-background p-3 text-sm text-foreground focus:border-teal-500 focus:ring-1 focus:ring-teal-500 outline-none transition-all cursor-pointer"
+                        className="w-full h-12 appearance-none rounded-lg border border-border bg-background px-4 text-sm text-foreground focus:border-primary focus:ring-1 focus:ring-primary outline-none transition-all cursor-pointer"
                     >
                         <option>Select your campus location</option>
                         <option>Main Academic Block</option>
                         <option>Student Hostel A</option>
                         <option>Library Complex</option>
                     </select>
-                    <ChevronDown className="absolute right-3 top-3.5 text-muted-foreground pointer-events-none" size={16} />
+                    <ChevronDown className="absolute right-3 top-4 text-muted-foreground pointer-events-none" size={16} />
                 </div>
             </div>
 
             {/* Issue Category & Priority */}
-            <div className="rounded-xl border border-border bg-card p-6 shadow-sm space-y-8">
+            <div className="rounded-xl border border-border bg-card p-6 shadow-warm-sm space-y-8">
                 {/* Categories */}
                 <div>
                     <label className="mb-4 block text-sm font-bold text-foreground flex items-center gap-2">
-                        <Zap size={16} /> Issue Category <span className="text-red-500">*</span>
+                        <Zap size={16} className="text-primary" /> Issue Category <span className="text-destructive">*</span>
                     </label>
                     <div className="grid grid-cols-2 md:grid-cols-4 gap-3">
                         {categories.map((cat) => (
@@ -108,14 +108,14 @@ export default function IssueFormSection() {
                                 key={cat.id}
                                 onClick={() => setSelectedCategory(cat.id)}
                                 className={cn(
-                                    "flex flex-col items-center justify-center gap-2 p-4 rounded-xl border transition-all text-center h-24",
+                                    "flex flex-col items-center justify-center gap-2 p-4 rounded-xl border transition-all text-center h-28 touch-manipulation",
                                     selectedCategory === cat.id
-                                        ? "border-amber-500 bg-amber-50/50 text-amber-700 shadow-sm"
-                                        : "border-border bg-background text-muted-foreground hover:bg-muted hover:border-gray-300"
+                                        ? "border-primary bg-primary/5 text-primary shadow-sm"
+                                        : "border-border bg-background text-muted-foreground hover:bg-muted hover:border-primary/50"
                                 )}
                             >
-                                <cat.icon size={20} className={cn(selectedCategory === cat.id ? "text-amber-600" : "text-gray-400")} />
-                                <span className="text-[10px] font-semibold">{cat.label}</span>
+                                <cat.icon size={24} className={cn(selectedCategory === cat.id ? "text-primary" : "text-muted-foreground")} />
+                                <span className="text-xs font-semibold">{cat.label}</span>
                             </button>
                         ))}
                     </div>
@@ -124,24 +124,25 @@ export default function IssueFormSection() {
                 {/* Priority */}
                 <div>
                     <label className="mb-4 block text-sm font-bold text-foreground flex items-center gap-2">
-                        <Flag size={16} /> Priority Level <span className="text-red-500">*</span>
+                        <Flag size={16} className="text-primary" /> Priority Level <span className="text-destructive">*</span>
                     </label>
-                    <div className="flex gap-3 overflow-x-auto pb-1">
+                    <div className="grid grid-cols-4 gap-3">
                         {priorities.map((p) => (
                             <button
                                 key={p.id}
                                 onClick={() => setSelectedPriority(p.id)}
                                 className={cn(
-                                    "flex-1 flex items-center justify-center gap-2 px-6 py-3 rounded-lg border text-xs font-bold transition-all whitespace-nowrap",
+                                    "flex flex-col md:flex-row items-center justify-center gap-2 py-3 rounded-lg border text-xs font-bold transition-all h-12 touch-manipulation",
                                     selectedPriority === p.id
                                         ? p.id === 'Critical'
-                                            ? "bg-red-50 border-red-200 text-red-600 shadow-sm"
-                                            : "bg-teal-50 border-teal-200 text-teal-700 shadow-sm"
+                                            ? "bg-destructive/10 border-destructive text-destructive shadow-sm"
+                                            : "bg-secondary/10 border-secondary text-secondary shadow-sm"
                                         : "bg-background border-border text-muted-foreground hover:bg-muted"
                                 )}
                             >
-                                <p.icon size={12} fill={selectedPriority === p.id ? "currentColor" : "none"} />
-                                {p.label}
+                                <p.icon size={14} fill={selectedPriority === p.id ? "currentColor" : "none"} />
+                                <span className="hidden md:inline">{p.label}</span>
+                                <span className="md:hidden">{p.label.slice(0, 1)}</span>
                             </button>
                         ))}
                     </div>
@@ -150,51 +151,51 @@ export default function IssueFormSection() {
 
 
             {/* Text Inputs */}
-            <div className="rounded-xl border border-border bg-card p-6 shadow-sm space-y-6">
+            <div className="rounded-xl border border-border bg-card p-6 shadow-warm-sm space-y-6">
                 {error && (
-                    <div className="p-3 bg-red-100 text-red-700 rounded-lg text-sm border border-red-200">
+                    <div className="p-4 bg-destructive/10 text-destructive rounded-lg text-sm border border-destructive/20 font-medium">
                         {error}
                     </div>
                 )}
 
                 {success && (
-                    <div className="p-3 bg-green-100 text-green-700 rounded-lg text-sm border border-green-200">
+                    <div className="p-4 bg-secondary/10 text-secondary rounded-lg text-sm border border-secondary/20 font-medium">
                         Issue submitted successfully! Redirecting...
                     </div>
                 )}
 
                 <div>
                     <label className="mb-2 block text-sm font-bold text-foreground flex items-center gap-2">
-                        <span className="h-4 w-4 flex items-center justify-center rounded-sm bg-muted text-[10px]">T</span> Issue Title <span className="text-red-500">*</span>
+                        <span className="h-5 w-5 flex items-center justify-center rounded-sm bg-primary/10 text-primary text-[10px] font-bold">T</span> Issue Title <span className="text-destructive">*</span>
                     </label>
                     <input
                         type="text"
                         value={formData.title}
                         onChange={e => setFormData({ ...formData, title: e.target.value })}
                         placeholder="Brief summary of the issue (e.g., Broken ceiling fan in Room 301)"
-                        className="w-full rounded-lg border border-border bg-background p-3 text-sm text-foreground focus:border-teal-500 focus:ring-1 focus:ring-teal-500 outline-none transition-all placeholder:text-muted-foreground"
+                        className="w-full h-12 rounded-lg border border-border bg-background px-4 text-sm text-foreground focus:border-primary focus:ring-1 focus:ring-primary outline-none transition-all placeholder:text-muted-foreground"
                     />
                 </div>
 
                 <div>
                     <label className="mb-2 block text-sm font-bold text-foreground flex items-center gap-2">
-                        <MapPin size={14} /> Specific Location <span className="text-red-500">*</span>
+                        <MapPin size={16} className="text-primary" /> Specific Location <span className="text-destructive">*</span>
                     </label>
                     <input
                         type="text"
                         value={formData.location}
                         onChange={e => setFormData({ ...formData, location: e.target.value })}
-                        placeholder="Room number, floor, building section (e.g., Room 301, 3rd Floor, Block A)"
-                        className="w-full rounded-lg border border-border bg-background p-3 text-sm text-foreground focus:border-teal-500 focus:ring-1 focus:ring-teal-500 outline-none transition-all placeholder:text-muted-foreground"
+                        placeholder="Room number, floor, building section"
+                        className="w-full h-12 rounded-lg border border-border bg-background px-4 text-sm text-foreground focus:border-primary focus:ring-1 focus:ring-primary outline-none transition-all placeholder:text-muted-foreground"
                     />
                 </div>
 
                 <div>
                     <div className="flex justify-between items-center mb-2">
                         <label className="block text-sm font-bold text-foreground flex items-center gap-2">
-                            <AlignLeft size={14} /> Detailed Description <span className="text-red-500">*</span>
+                            <AlignLeft size={16} className="text-primary" /> Detailed Description <span className="text-destructive">*</span>
                         </label>
-                        <span className={cn("text-[10px] font-bold", formData.description.length > 500 ? "text-red-500" : "text-muted-foreground")}>
+                        <span className={cn("text-[10px] font-bold", formData.description.length > 500 ? "text-destructive" : "text-muted-foreground")}>
                             {formData.description.length}/500
                         </span>
                     </div>
@@ -203,25 +204,25 @@ export default function IssueFormSection() {
                         value={formData.description}
                         onChange={e => setFormData({ ...formData, description: e.target.value })}
                         placeholder="Provide detailed information about the issue, when it started, and any relevant context..."
-                        className="w-full rounded-lg border border-border bg-background p-3 text-sm text-foreground focus:border-teal-500 focus:ring-1 focus:ring-teal-500 outline-none transition-all placeholder:text-muted-foreground resize-none"
+                        className="w-full p-4 rounded-lg border border-border bg-background text-sm text-foreground focus:border-primary focus:ring-1 focus:ring-primary outline-none transition-all placeholder:text-muted-foreground resize-none"
                     />
                 </div>
 
-                <div className="flex items-center gap-4 pt-4 border-t border-border">
+                <div className="flex flex-col sm:flex-row items-center gap-4 pt-4 border-t border-border">
                     <button
                         disabled={loading || success}
-                        className="flex-1 rounded-lg border border-border bg-background py-3 text-sm font-bold text-foreground hover:bg-muted transition-colors disabled:opacity-50"
+                        className="w-full sm:w-auto flex-1 h-12 rounded-lg border border-border bg-background px-6 text-sm font-bold text-foreground hover:bg-muted transition-colors disabled:opacity-50"
                     >
                         Save as Draft
                     </button>
                     <button
                         onClick={handleSubmit}
                         disabled={loading || success}
-                        className="flex-1 rounded-lg bg-teal-700 py-3 text-sm font-bold text-white hover:bg-teal-800 transition-colors shadow-md flex items-center justify-center gap-2 disabled:opacity-50 disabled:cursor-not-allowed"
+                        className="w-full sm:w-auto flex-1 h-12 rounded-lg bg-primary px-6 text-sm font-bold text-primary-foreground hover:opacity-90 transition-all shadow-warm flex items-center justify-center gap-2 disabled:opacity-50 disabled:cursor-not-allowed group"
                     >
                         {loading ? 'Submitting...' : (
                             <>
-                                <Sparkles size={16} /> Submit Issue
+                                <Sparkles size={18} className="group-hover:animate-pulse" /> Submit Issue
                             </>
                         )}
                     </button>

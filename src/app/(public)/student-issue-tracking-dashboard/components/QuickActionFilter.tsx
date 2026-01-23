@@ -18,7 +18,7 @@ export default function QuickActionFilter({ currentFilter, setFilter }: QuickAct
                     key={filter}
                     onClick={() => setFilter(filter)}
                     className={cn(
-                        "px-4 py-2 rounded-full text-xs font-bold transition-all whitespace-nowrap border",
+                        "px-6 py-3 rounded-full text-xs font-bold transition-all whitespace-nowrap border min-h-[44px] flex items-center justify-center",
                         currentFilter === filter
                             ? "bg-primary text-primary-foreground border-primary shadow-sm"
                             : "bg-card text-muted-foreground border-border hover:bg-muted hover:text-foreground"
