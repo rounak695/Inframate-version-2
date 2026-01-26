@@ -1,12 +1,16 @@
 import { createServerClient, type CookieOptions } from '@supabase/ssr';
 import { type NextRequest, NextResponse } from 'next/server';
 import { cookies } from 'next/headers';
+import { getURL } from '@/lib/supabase';
 
 export async function GET(request: NextRequest) {
-    const { searchParams, origin } = new URL(request.url);
+    const { searchParams } = new URL(request.url);
     const code = searchParams.get('code');
     // if "next" is in param, use it as the redirect URL
     const next = searchParams.get('next') ?? '/';
+
+    // Resolve the clean base URL using our helper
+    const baseUrl = getURL();
 
     if (code) {
         const cookieStore = await cookies();
@@ -45,18 +49,20 @@ export async function GET(request: NextRequest) {
 
                     // Verified Directory-based Redirects
                     if (role === 'admin') {
-                        return NextResponse.redirect(`${origin}/dashboard`);
+                        return NextResponse.redirect(`${baseUrl}dashboard`);
                     } else if (role === 'staff') {
-                        return NextResponse.redirect(`${origin}/staff-mobile-task-management-interface`);
+                        return NextResponse.redirect(`${baseUrl}staff-mobile-task-management-interface`);
                     } else if (role === 'student') {
                         // Mobile-First Student Portal
-                        return NextResponse.redirect(`${origin}/student-issue-tracking-dashboard`);
+                        return NextResponse.redirect(`${baseUrl}student-issue-tracking-dashboard`);
                     } else if (role === 'super-admin') {
-                        return NextResponse.redirect(`${origin}/command-center`);
+                        return NextResponse.redirect(`${baseUrl}command-center`);
                     }
                 }
 
-                return NextResponse.redirect(`${origin}${next}`);
+                // Handle the 'next' param safely (remove leading slash if present to avoid double slash)
+                const targetPath = next.startsWith('/') ? next.slice(1) : next;
+                return NextResponse.redirect(`${baseUrl}${targetPath}`);
             }
         } catch (err) {
             console.error('Auth Callback Error:', err);
@@ -65,5 +71,5 @@ export async function GET(request: NextRequest) {
     }
 
     // return the user to an error page with instructions
-    return NextResponse.redirect(`${origin}/auth/auth-code-error`);
+    return NextResponse.redirect(`${baseUrl}auth/auth-code-error`);
 }

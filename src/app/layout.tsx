@@ -1,7 +1,22 @@
 import React from 'react';
 import type { Metadata, Viewport } from 'next';
+import { Inter, Manrope } from 'next/font/google';
 import { AuthProvider } from '@/context/AuthContext';
 import '../styles/index.css';
+
+const inter = Inter({
+  subsets: ['latin'],
+  variable: '--font-heading',
+  weight: ['800'],
+  display: 'swap',
+});
+
+const manrope = Manrope({
+  subsets: ['latin'],
+  variable: '--font-sans',
+  weight: ['400', '500', '600', '700'],
+  display: 'swap',
+});
 
 export const viewport: Viewport = {
   width: 'device-width',
@@ -24,7 +39,7 @@ export default function RootLayout({
   children: React.ReactNode;
 }>) {
   return (
-    <html lang="en" suppressHydrationWarning>
+    <html lang="en" suppressHydrationWarning className={`${inter.variable} ${manrope.variable}`}>
       <body>
         <AuthProvider>
           {children}
